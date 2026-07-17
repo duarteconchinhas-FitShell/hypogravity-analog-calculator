@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypogravity Analog Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hypogravity Analog Calculator</h1>
+    <p class="subtitle">Convert lower-body positive pressure (AlterG-style) body-weight support into a simulated gravity level</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. From %BWS → simulated gravity</h2>
+      <div class="row">
+        <label>Body weight (kg) <input type="number" id="bw1" value="75"></label>
+        <label>Body-weight support (%) <input type="number" id="bws1" value="60" min="0" max="95"></label>
+      </div>
+      <div id="result1" class="summary"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. From target gravity analog → required %BWS</h2>
+      <div class="row">
+        <label>Target
+          <select id="target">
+            <option value="0.166">Moon (0.166 g)</option>
+            <option value="0.38">Mars (0.38 g)</option>
+            <option value="0.9">Mars-transit artificial-gravity shortfall (0.90 g)</option>
+            <option value="custom">Custom fraction of g</option>
+          </select>
+        </label>
+        <label id="customWrap" style="display:none">Custom g fraction <input type="number" step="0.01" id="customG" value="0.3"></label>
+      </div>
+      <div id="result2" class="summary"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Reference table</h2>
+      <table>
+        <thead><tr><th>Body</th><th>Surface gravity (g)</th><th>Required %BWS to simulate</th></tr></thead>
+        <tbody id="refTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Body-weight support on lower-body positive pressure (LBPP) devices (e.g. AlterG) mechanically offloads a
+    calibrated fraction of body weight via air pressure, giving a direct, near-1:1 relationship between the
+    device's %BWS setting and the fraction of normal body weight the athlete's legs must support
+    (Cutuk et al. 2006, <em>J Appl Physiol</em>). Effective simulated gravity = 1 − %BWS/100. This is a first-order
+    mechanical approximation of static loading, not a substitute for direct ground-reaction-force measurement
+    or validated hypogravity locomotion literature (e.g. Grabowski &amp; Kram 2008; Cutuk et al. 2006).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
